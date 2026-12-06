@@ -1,0 +1,69 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131f">
+  <title>Hello, World — A fresh start</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    :root { color-scheme: dark; --ink:#f8f6f1; --muted:#b5b3ba; --lime:#d7f36a; font-family:'DM Sans',system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background:#10131f; }
+    .page { position:relative; min-height:100vh; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 76% 48%,#394044 0%,#202630 29%,#10131f 67%); }
+    .grain { position:absolute; inset:0; z-index:-1; opacity:.12; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"); }
+    header { width:min(1240px,calc(100% - 64px)); margin:auto; height:94px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.12); }
+    .brand { display:flex; align-items:center; gap:11px; font-size:.86rem; font-weight:700; letter-spacing:.02em; }
+    .brand-mark { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; color:#171a1d; background:var(--lime); font-size:1.1rem; }
+    .edition { color:#aaaab1; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; }
+    main { width:min(1240px,calc(100% - 64px)); min-height:calc(100vh - 95px); margin:auto; display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:4vw; padding:5vh 0 8vh; }
+    .copy { position:relative; z-index:2; padding:2rem 0; animation:arrive .8s both; }
+    .tag { display:flex; align-items:center; gap:12px; margin:0 0 28px; color:var(--lime); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; }
+    .tag::before { content:''; width:34px; height:1px; background:var(--lime); }
+    h1 { max-width:600px; margin:0; font-family:'Playfair Display',Georgia,serif; font-size:clamp(4.3rem,8.7vw,8.1rem); line-height:.91; font-weight:500; letter-spacing:-.065em; }
+    h1 span { display:block; color:var(--lime); font-style:italic; }
+    .intro { max-width:410px; margin:30px 0 0; color:#c0c0c3; font-size:1.04rem; line-height:1.8; }
+    .button { display:inline-flex; align-items:center; gap:24px; margin-top:34px; padding:15px 19px 15px 23px; border-radius:999px; color:#171a1d; background:var(--lime); text-decoration:none; font-size:.86rem; font-weight:700; transition:transform .2s, box-shadow .2s; }
+    .button:hover { transform:translateY(-3px); box-shadow:0 10px 35px #d7f36a44; }
+    .button span { font-size:1.2rem; }
+    .visual { min-height:560px; height:min(68vh,700px); position:relative; animation:arrive .9s .12s both; }
+    .photo-main { position:absolute; inset:4% 8% 7% 17%; overflow:hidden; border-radius:48% 48% 5px 5px; box-shadow:0 35px 90px #0008; }
+    .photo-main img { width:100%;height:100%;object-fit:cover; object-position:54% center; filter:saturate(.78); }
+    .photo-main::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 45%,#11151d88); }
+    .photo-small { position:absolute; z-index:1; left:0; bottom:12%; width:31%; height:34%; overflow:hidden; border:7px solid #10131f; border-radius:50% 50% 4px 4px; box-shadow:0 18px 45px #0008; transform:rotate(-7deg); }
+    .photo-small img { width:100%;height:100%;object-fit:cover; }
+    .seal { position:absolute; z-index:2; right:0; top:13%; width:116px; height:116px; display:grid; place-items:center; border:1px solid #ffffff66; border-radius:50%; color:#f6f3e9; background:#151a20b8; backdrop-filter:blur(12px); text-align:center; font-size:.65rem; line-height:1.5; letter-spacing:.12em; text-transform:uppercase; transform:rotate(10deg); }
+    .seal b { display:block; color:var(--lime); font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:500; letter-spacing:0; }
+    .caption { position:absolute; right:10%; bottom:1%; color:#b5b3ba; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+    .caption::before { content:''; display:inline-block; width:28px; height:1px; margin:0 10px 4px 0; background:var(--lime); }
+    footer { position:absolute; left:32px; bottom:26px; color:#7f828a; font-size:.68rem; letter-spacing:.13em; text-transform:uppercase; }
+    @keyframes arrive { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @media(max-width:760px) { header,main { width:calc(100% - 40px); } header { height:76px; } main { min-height:auto; grid-template-columns:1fr; gap:0; padding:7vh 0 70px; } h1 { font-size:clamp(4rem,17vw,7rem); } .intro { margin-top:22px; } .visual { min-height:390px; height:60vh; max-height:570px; margin-top:25px; } .photo-main { inset:2% 8% 6% 20%; } .photo-small { left:5%; bottom:9%; width:29%; height:33%; } .seal { right:3%; top:10%; width:92px;height:92px; } .caption { right:8%; bottom:0; } footer { left:20px; bottom:15px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="grain" aria-hidden="true"></div>
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> LITTLE BEGINNINGS</div>
+      <div class="edition">A note to the curious · No. 01</div>
+    </header>
+    <main>
+      <section class="copy" aria-labelledby="hello">
+        <p class="tag">The world is wide open</p>
+        <h1 id="hello">Hello,<span>World.</span></h1>
+        <p class="intro">A new day, a blank page, a thousand places to go. Every beautiful journey begins with a simple hello.</p>
+        <a class="button" href="#inspiration">Step into the new <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="visual" id="inspiration" aria-label="Sunlit landscape and wildflowers">
+        <div class="photo-main"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85" alt="A quiet alpine lake reflecting mountains beneath a warm morning sky"></div>
+        <div class="photo-small"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=85" alt="Soft wildflowers glowing in the light"></div>
+        <div class="seal"><div><b>Begin</b> somewhere<br>beautiful</div></div>
+        <div class="caption">Take the scenic route</div>
+      </section>
+    </main>
+    <footer>Made for the first step&nbsp; ✦ &nbsp;2026</footer>
+  </div>
+</body>
+</html>
