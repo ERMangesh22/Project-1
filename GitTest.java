@@ -7,5 +7,6 @@ public class GitTest {
         System.out.println("Mango");
         System.out.println("Hello");
         System.out.println("Norway");
+        System.out.println("US");
     }
 }
